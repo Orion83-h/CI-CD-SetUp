@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+exec > >(tee -a /var/log/user-data.log) 2>&1
+
+cat > /home/ubuntu/.provision.sh <<'PROVISION_EOF'
+${provision_script}
+PROVISION_EOF
+
+chown ubuntu:ubuntu /home/ubuntu/.provision.sh
+chmod 700 /home/ubuntu/.provision.sh
+sudo -u ubuntu env HOME=/home/ubuntu bash /home/ubuntu/.provision.sh
